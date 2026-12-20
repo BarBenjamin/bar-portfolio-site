@@ -1,0 +1,85 @@
+const work = [
+['ambient','AMBIENT','Editorial design',5],
+['futura','Futura','Typography',2,'A type specimen that lets readers compare Futura’s shapes across a headline, a full alphabet and a short line of display text.',
+['Working with circles','I placed a red circle behind the opening letters to draw attention to the curves in the type. Fine rules divide the smaller samples so the reader can compare letters and numbers at a glance.',2,'Final type specimen']],
+['third','Third Places','UX/UI design',10,'A tool for students looking for a free place to study or meet in New York. The key question is whether a space will work for the next few hours.',
+['Finding a quiet spot','I mapped the decisions a student makes between opening the app and choosing a place. Noise level matters as much as distance when the goal is to concentrate.','flow','User flow · Finding a quiet spot'],
+['Testing the sequence','The wireframes show how a student moves from search to filters, then compares nearby options and checks a location in detail.','wire','Mobile wireframes'],
+['The first interface','The early concept used the name Agora. A list and map offer two ways to compare places. Based on feedback, I moved filters closer to search and kept one entry point for favorites in the main navigation.',10,'Agora · Early interface study']],
+['cuny','CUNY Arts','Website redesign · Figma','cuny-10'],
+['film','More Than Meets the Eye','Web design & development','cinema/images/lighting'],
+['petly','Petly','Web design',1,'A landing page for a fictional pet adoption service. I designed the page in Figma around one decision, choosing a pet to learn more about.',
+['The first screen','I paired a close-up photograph with a short invitation. The curved edge of the pink panel keeps the headline readable without covering the dog’s face.',1,'Hero banner'],
+['Browsing pets','Below the banner, the layout shifts from a single image to a row of pet profiles. The following sections give visitors more context before they start the adoption process.',0,'Full landing page']],
+['support','Help Is Available','Social poster',3,'A mental health awareness poster designed to make the 988 support number easy to remember.',
+['A familiar object','A telephone hangs from its cord in a large field of warm color. I kept the message short and gave the number its own line so it stands apart from the illustration.',3,'Final awareness poster']],
+['root','ROOT','Visual identity',8,'A wordmark for a fictional nonprofit, built around the idea of growth and connection.',
+['Connecting the letters','I linked the two round letters into a continuous loop. Small leaves grow directly from the strokes, letting the lettering carry the botanical motif.',8,'Final wordmark']],
+['event','Design Culture Now','Digital typography',4,'An online event announcement for a contemporary design series. The challenge was to make a dense schedule easy to scan.',
+['Reading by date','I separated dates from speaker names and aligned each event to the same grid. A bright green accent connects the headline to the information at the bottom.',4,'Final event announcement']],
+['usa','Made in USA','Image making',9,'A conceptual image about cultural identity, manufacturing and the American Dream.',
+['An unexpected fortune','I replaced the familiar fortune with a country-of-origin label. The space between the two halves of the cookie draws the eye to the phrase and leaves its meaning open.',9,'Final composition']]
+]
+const main=document.querySelector('main'), modal=document.querySelector('dialog')
+const groups=[
+ ['digital','UX/UI & Web Design',['third','film','cuny','petly'],'<img src="cuny-10.webp" alt=""><img src="cuny-16.webp" alt="">'],
+ ['print','Editorial & Typography',['ambient','futura','event'],'<img src="portrait.webp" alt="">'],
+ ['visual','Branding & Visual Communication',['root','support','usa'],'<img src="3.webp" alt="">']
+]
+function tiles(keys){
+ return keys.map(k=>work.find(w=>w[0]===k)).map(([id,name,type,img])=>`<a href="#${id}"><div class="stage ${id}">${id==="third"?phones():id==="film"?'<img src="cinema/images/lighting.webp" alt=""><div class="movie-title" aria-hidden="true">MORE THAN<br>MEETS THE EYE<span>SEE MOVIES DIFFERENTLY</span></div>': '<img src="'+img+'.webp" alt="">'}</div><div class="caption">${name}<span>↗</span></div><small>${type}</small></a>`).join('')
+}
+const allGroup=['all','All Projects',work.map(w=>w[0])]
+const filters=[allGroup,...groups]
+function portfolio(key){
+ const group=filters.find(g=>g[0]===key)
+ if(group){
+ document.title=group[1]+' — Bar Benjamin'
+ return `<section class="directory"><a class="back" href="#work">← All categories</a><h1>${group[1]}</h1>
+ <div class="browse">${filters.map(([slug,title])=>`<a href="#${slug}" ${slug===key?'aria-current="page"':''}>${title}</a>`).join('')}</div>
+ <div class="grid">${key==='all'?tiles(group[2]).replaceAll('href="#','href="#all/'):tiles(group[2])}</div></section>`
+ }
+ return `<section class="signature"><h1>Bar <i>Benjamin</i></h1><p>New York–based visual designer working across digital products, print and brand identity.</p></section>
+ <section id="work" class="collection"><div class="tools"><h2>Selected work</h2><nav aria-label="Categories">${groups.map(([id],i)=>`<a href="#${id}">${['UX/UI & Web','Editorial & Type','Branding & Visuals'][i]}</a>`).join('')}</nav><a class="everything" href="#all">View All Projects <span>↗</span></a></div>
+ <div class="grid">${tiles(['third','futura','film','ambient','support','root'])}</div></section>`
+}
+function projectLinks(key,fromAll){
+ const [slug,title,ids]=fromAll?allGroup:groups.find(g=>g[2].includes(key))
+ const next=ids[(ids.indexOf(key)+1)%ids.length]
+ main.querySelectorAll('article a[href="#work"]').forEach(a=>{a.href='#'+slug;a.textContent='← '+title;a.classList.add('back')})
+ const a=main.querySelector('article > .line:last-child a:last-child')
+ if(a){a.href=(fromAll?'#all/':'#')+next;a.textContent='Next · '+work.find(w=>w[0]===next)[1]+' →'}
+}
+function render(){
+ modal.close()
+ const fromAll=location.hash.startsWith('#all/')
+ const key=location.hash.slice(fromAll?5:1),i=work.findIndex(w=>w[0]===key)
+ document.title='Bar Benjamin — '+(work[i]?.[1]||'Visual Designer')
+ if(key==='ambient')main.innerHTML=ambientPage()
+ else if(key==='futura')main.innerHTML=futuraPage()
+ else if(key==='third')main.innerHTML=placesPage()
+ else if(key==='cuny')main.innerHTML=artsPage()
+ else if(key==='film')main.innerHTML=filmPage()
+ else if(key==='about')main.innerHTML='<article><h1>Bar Benjamin</h1><p>I’m a visual designer based in Queens, New York. I study Multimedia Programming and Design at BMCC, where I work across editorial design, typography and digital interfaces.</p><p>My work often starts with a question about what someone notices first, whether they’re turning a magazine page or looking for a quiet place to study.</p><a href="#work">Browse my work ↗</a></article>'
+ else if(i<0)main.innerHTML=portfolio(key)
+ else{
+ const [id,name,type,img,intro,...steps]=work[i],next=work[(i+1)%work.length]
+ main.innerHTML=`<article><a href="#work">← All work</a><h1>${name}</h1><small>${type}</small><p>${intro}</p>${steps.map(([title,body,file,caption])=>`<h2>${title}</h2><p>${body}</p><figure><img tabindex="0" role="button" aria-label="Enlarge ${caption}" src="${file}.webp" alt="${caption}"><figcaption>${caption}</figcaption></figure>`).join('')}<div class="line"><a href="#work">← All work</a><a href="#${next[0]}">Next · ${next[1]} →</a></div></article>`
+ }
+ if(i>=0)projectLinks(key,fromAll)
+ document.querySelector('header nav').querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash===(key==='about'?'#about':'#work')))
+ window.scrollTo(0,0)
+ if(key==='work')document.querySelector('#work').scrollIntoView()
+}
+main.onclick=e=>{
+ if(!e.target.matches('figure img'))return
+ const img=modal.querySelector('img')
+ img.src=e.target.src
+ img.alt=e.target.alt
+ modal.showModal()
+ modal.scrollTop=0
+}
+main.onkeydown=e=>{if(e.target.matches('figure img')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}}
+modal.onclick=()=>modal.close()
+window.onhashchange=render
+render()
