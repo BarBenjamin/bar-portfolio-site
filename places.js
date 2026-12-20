@@ -60,9 +60,35 @@ function placesPage(){
  <p>Students can switch between two views of the same search results. The list makes it easy to compare closing times, amenities and ratings. Tapping Map in the upper right shows where each spot is relative to campus. Tapping List brings the cards back.</p>
  <div class="phonegrid">${gallery.map(([n,label])=>screen(n,label)).join('')}</div></section>
  <section class="name-story"><div><h2>06 &nbsp; Prototype walkthrough</h2>
- <p>Watch a student compare two saved libraries, check their hours and reviews, then return to the list to explore categories, switch to the map and open the filters.</p>
- <small>Figma prototype · 55 seconds · Third Places</small></div>
- <img loading="lazy" alt="Third Places prototype showing filters, library details, map and saved spots" width="480" height="1039" style="display:block;width:min(100%,36vh,380px);height:auto;margin:auto;border-radius:18px;box-shadow:0 0 0 1px #ddd" src="Third-Places-Walkthrough.gif"></section>
+ <p>Compare two saved libraries by hours and reviews, then explore nearby study spots on the map and narrow the results with filters.</p>
+ <small>Figma prototype · 26 seconds</small>
+ <tour-chapters style="display:grid;margin-top:20px">
+ ${[[0,'Compare saved libraries'],[11,'Browse categories'],[18,'Switch to the map'],[21,'Explore filters']].map(([t,label])=>`<button type="button" data-time="${t}" style="position:static;width:100%;height:auto;border-radius:0;border-top:1px solid #ddd;background:transparent;color:inherit;text-align:left;padding:14px 0;font:inherit"><span style="font-variant-numeric:tabular-nums;margin-right:14px">0:${String(t).padStart(2,'0')}</span>${label}</button>`).join('')}
+ </tour-chapters></div>
+ <video controls muted playsinline loop preload="metadata" aria-label="Third Places prototype walkthrough" width="720" height="1558" style="display:block;width:min(100%,36vh,380px);height:auto;margin:auto;border-radius:18px;box-shadow:0 0 0 1px #ddd" src="third-tour.mp4"></video></section>
  <section class="name-story"><h2>07 &nbsp; What I learned</h2><div><p>I knew where every button was because I had put it there. Feedback about where people expected to find Filters made me question how I had grouped the controls.</p><p>The second test taught me to separate two decisions. A student comparing libraries needs a quick overview. A student about to leave needs to know exactly where to go and how long the library will stay open.</p></div></section>
  <div class="line"><a href="#work">← All work</a><a href="#cuny">Next · CUNY Arts →</a></div></article>`
 }
+
+customElements.define('tour-chapters',class extends HTMLElement {
+ connectedCallback(){
+  const video=this.closest('section').querySelector('video')
+  const play=()=>video.play().catch(()=>{})
+  this.onclick=e=>{
+   const button=e.target.closest('button')
+   if(!button)return
+   this.observer?.disconnect()
+   video.currentTime=Number(button.dataset.time)
+   play()
+  }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  this.observer=new IntersectionObserver(([entry])=>{
+   if(entry.intersectionRatio>=0.5){
+    this.observer.disconnect()
+    play()
+   }
+  },{threshold:0.5})
+  this.observer.observe(video)
+ }
+ disconnectedCallback(){this.observer?.disconnect()}
+})
