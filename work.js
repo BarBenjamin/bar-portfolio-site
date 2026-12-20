@@ -60,7 +60,15 @@ function render(){
  else if(key==='third')main.innerHTML=placesPage()
  else if(key==='cuny')main.innerHTML=artsPage()
  else if(key==='film')main.innerHTML=filmPage()
- else if(key==='about')main.innerHTML='<article><h1>Bar Benjamin</h1><p>I’m a visual designer based in Queens, New York. I study Multimedia Programming and Design at BMCC, where I work across editorial design, typography and digital interfaces.</p><p>My work often starts with a question about what someone notices first, whether they’re turning a magazine page or looking for a quiet place to study.</p><h2>Get in touch</h2><p style="font-size:clamp(16px,2vw,21px);overflow-wrap:anywhere"><a style="text-decoration:underline;text-underline-offset:4px" href="mailto:Hibarbenjamin@gmail.com">Hibarbenjamin@gmail.com</a><br><a href="https://www.linkedin.com/in/bar-benjamin/" target="_blank" rel="noopener">LinkedIn ↗</a></p><a href="#work">Browse my work ↗</a></article>'
+ else if(key==='about')main.innerHTML=`<div class="bio">
+<section class="bio-row"><h1>About Me</h1><div><h2>Hi, I’m Bar Benjamin.</h2>
+<p class="bio-lead">A multidisciplinary designer and problem solver based in New York City.</p>
+<p>My background in management and leadership has shaped the way I approach design. Leading teams, training employees, and managing operations in fast-paced environments taught me how to understand people, adapt to challenges, and find practical solutions.</p>
+<p>Today, I bring that perspective into UX/UI, product design, and visual communication. I’m interested in how design influences the way people think, feel, and interact with the world around them.</p>
+<p>I enjoy combining creative thinking with problem-solving, exploring different perspectives, and turning complex ideas into simple, intuitive experiences.</p></div></section>
+<section><h2>Skills &amp; Tools</h2><div class="bio-skills"><div><h3>Design</h3><ul><li>UX/UI Design</li><li>Product Design</li><li>Graphic Design</li><li>Branding &amp; Visual Identity</li><li>Editorial Design</li><li>Typography</li><li>Web Design</li></ul></div><div><h3>Tools &amp; Technologies</h3><ul><li>Figma</li><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Adobe InDesign</li><li>HTML &amp; CSS</li><li>JavaScript</li></ul></div><div><h3>Professional Skills</h3><ul><li>Leadership &amp; Team Management</li><li>Creative Problem-Solving</li><li>Communication</li><li>Collaboration</li><li>Critical Thinking</li><li>Adaptability</li></ul></div></div></section>
+<section class="bio-row"><h2>Get in Touch</h2><div><p>I’m open to new opportunities, creative collaborations, and conversations about design.</p>
+<div class="bio-links"><a href="mailto:Hibarbenjamin@gmail.com">Hibarbenjamin@gmail.com ↗</a><a href="https://www.linkedin.com/in/bar-benjamin/" target="_blank" rel="noopener">LinkedIn ↗</a></div><a class="back" href="#work">Browse my work ↗</a></div></section></div>`
  else if(i<0)main.innerHTML=portfolio(key)
  else{
  const [id,name,type,img,intro,...steps]=work[i],next=work[(i+1)%work.length]

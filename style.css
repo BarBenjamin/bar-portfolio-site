@@ -284,3 +284,19 @@ header{height:64px;gap:18px;padding:0;justify-content:start}header nav{gap:18px}
  header,header nav,.reach{gap:clamp(9px,3vw,22px);font-size:clamp(12px,3.5vw,15px)}
  header .brand{font-size:clamp(26px,8vw,34px)}
 }
+
+.bio section{padding:clamp(36px,5vw,82px) 0}
+.bio section+section{border-top:1px solid #bbb}
+.bio-row,.bio-skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}
+.bio-row>div{grid-column:span 2}
+.bio h1,.bio h2{font-size:clamp(32px,3.6vw,60px);line-height:1.08;letter-spacing:-.055em}
+.bio-row:first-child h2{font-size:clamp(36px,5.3vw,92px)}
+.bio p{max-width:63ch;line-height:1.5}
+.bio p+p{margin-top:1em}
+.bio .bio-lead{font-size:clamp(22px,2.25vw,36px);max-width:42ch;line-height:1.22;margin:18px 0 32px;color:inherit}
+.bio-skills{margin-top:32px}
+.bio-skills h3{border-top:1px solid;padding-top:16px;margin:0 0 14px;font-size:clamp(20px,1.7vw,28px);font-weight:500}
+.bio-skills ul{list-style:none;padding:0;margin:0;color:#454545;font-size:clamp(16px,1.25vw,21px);line-height:1.7}
+.bio-links{display:flex;flex-wrap:wrap;gap:12px 30px;margin:22px 0 32px;font-size:clamp(18px,1.65vw,26px);overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:5px}
+.bio a:hover{color:var(--accent)}
+@media(max-width:760px){.bio-row,.bio-skills{grid-template-columns:1fr;gap:26px}.bio-row>div{grid-column:auto}.bio h1{font-size:18px;letter-spacing:-.02em}}
