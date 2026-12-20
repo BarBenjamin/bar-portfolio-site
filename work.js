@@ -60,7 +60,7 @@ function render(){
  else if(key==='third')main.innerHTML=placesPage()
  else if(key==='cuny')main.innerHTML=artsPage()
  else if(key==='film')main.innerHTML=filmPage()
- else if(key==='about')main.innerHTML='<article><h1>Bar Benjamin</h1><p>I’m a visual designer based in Queens, New York. I study Multimedia Programming and Design at BMCC, where I work across editorial design, typography and digital interfaces.</p><p>My work often starts with a question about what someone notices first, whether they’re turning a magazine page or looking for a quiet place to study.</p><a href="#work">Browse my work ↗</a></article>'
+ else if(key==='about')main.innerHTML='<article><h1>Bar Benjamin</h1><p>I’m a visual designer based in Queens, New York. I study Multimedia Programming and Design at BMCC, where I work across editorial design, typography and digital interfaces.</p><p>My work often starts with a question about what someone notices first, whether they’re turning a magazine page or looking for a quiet place to study.</p><h2>Get in touch</h2><p style="font-size:clamp(16px,2vw,21px);overflow-wrap:anywhere"><a style="text-decoration:underline;text-underline-offset:4px" href="mailto:Hibarbenjamin@gmail.com">Hibarbenjamin@gmail.com</a><br><a href="https://www.linkedin.com/in/bar-benjamin/" target="_blank" rel="noopener">LinkedIn ↗</a></p><a href="#work">Browse my work ↗</a></article>'
  else if(i<0)main.innerHTML=portfolio(key)
  else{
  const [id,name,type,img,intro,...steps]=work[i],next=work[(i+1)%work.length]
