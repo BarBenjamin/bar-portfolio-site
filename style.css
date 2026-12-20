@@ -300,3 +300,8 @@ header{height:64px;gap:18px;padding:0;justify-content:start}header nav{gap:18px}
 .bio-links{display:flex;flex-wrap:wrap;gap:12px 30px;margin:22px 0 32px;font-size:clamp(18px,1.65vw,26px);overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:5px}
 .bio a:hover{color:var(--accent)}
 @media(max-width:760px){.bio-row,.bio-skills{grid-template-columns:1fr;gap:26px}.bio-row>div{grid-column:auto}.bio h1{font-size:18px;letter-spacing:-.02em}}
+
+.cinema .artpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.cinema .artpair.devices{grid-template-columns:2fr 1.4fr .65fr}
+.cinema .artpair figure img{width:100%;height:auto;max-height:510px;object-fit:contain;object-position:top;background:transparent}
+@media(max-width:720px){.cinema .artpair,.cinema .artpair.devices{grid-template-columns:1fr}.cinema .artpair figure img{object-position:center}}
