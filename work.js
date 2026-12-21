@@ -13,6 +13,8 @@ const work = [
 ['Browsing pets','Below the banner, the layout shifts from a single image to a row of pet profiles. The following sections give visitors more context before they start the adoption process.',0,'Full landing page']],
 ['support','Help Is Available','Social poster',3,'A mental health awareness poster designed to make the 988 support number easy to remember.',
 ['A familiar object','A telephone hangs from its cord in a large field of warm color. I kept the message short and gave the number its own line so it stands apart from the illustration.',3,'Final awareness poster']],
+['paper','Paper Morphing','Hand-drawn animation · 0:10','bird'],
+['reel','Animation Demo Reel','Semester collection · 1:06','reel'],
 ['lookup','LOOK UP','Campaign design · Team project','lu0'],
 ['root','ROOT','Visual identity',8,'A wordmark for a fictional nonprofit, built around the idea of growth and connection.',
 ['Connecting the letters','I linked the two round letters into a continuous loop. Small leaves grow directly from the strokes, letting the lettering carry the botanical motif.',8,'Final wordmark']],
@@ -25,6 +27,7 @@ const main=document.querySelector('main'), modal=document.querySelector('dialog'
 const groups=[
  ['digital','UX/UI & Web Design',['third','film','cuny','petly'],'<img src="cuny-10.webp" alt=""><img src="cuny-16.webp" alt="">'],
  ['print','Editorial & Typography',['ambient','futura','event'],'<img src="portrait.webp" alt="">'],
+ ['animation','Animation',['paper','reel'],''],
  ['visual','Branding & Visual Communication',['lookup','root','support','usa'],'<img src="3.webp" alt="">']
 ]
 function tiles(keys){
@@ -40,8 +43,8 @@ function portfolio(key){
  <div class="browse">${filters.map(([slug,title])=>`<a href="#${slug}" ${slug===key?'aria-current="page"':''}>${title}</a>`).join('')}</div>
  <div class="grid">${key==='all'?tiles(group[2]).replaceAll('href="#','href="#all/'):tiles(group[2])}</div></section>`
  }
- return `<section class="signature"><h1>Bar <i>Benjamin</i></h1><p>New York–based visual designer working across digital products, print and brand identity.</p></section>
- <section id="work" class="collection"><div class="tools"><h2>Selected work</h2><nav aria-label="Categories">${groups.map(([id],i)=>`<a href="#${id}">${['UX/UI & Web','Editorial & Type','Branding & Visuals'][i]}</a>`).join('')}</nav><a class="everything" href="#all">View All Projects <span>↗</span></a></div>
+ return `<section class="signature"><h1>Bar <i>Benjamin</i></h1><p>New York–based visual designer working across digital products, print, animation and brand identity.</p></section>
+ <section id="work" class="collection"><div class="tools"><h2>Selected work</h2><nav aria-label="Categories">${groups.map(([id],i)=>`<a href="#${id}">${['UX/UI & Web','Editorial & Type','Animation','Branding & Visuals'][i]}</a>`).join('')}</nav><a class="everything" href="#all">View All Projects <span>↗</span></a></div>
  <div class="grid">${tiles(['third','futura','film','ambient','support','root'])}</div></section>`
 }
 function projectLinks(key,fromAll){
@@ -61,6 +64,7 @@ function render(){
  else if(key==='third')main.innerHTML=placesPage()
  else if(key==='cuny')main.innerHTML=artsPage()
  else if(key==='film')main.innerHTML=filmPage()
+ else if(key==='paper'||key==='reel')main.innerHTML=motionPage(key)
  else if(key==='lookup')main.innerHTML=lookupPage()
  else if(key==='about')main.innerHTML=`<div class="bio">
 <section class="bio-row"><h1>About Me</h1><div><h2>Hi, I’m Bar Benjamin.</h2>
@@ -68,7 +72,7 @@ function render(){
 <p>My background in management and leadership has shaped the way I approach design. Leading teams, training employees, and managing operations in fast-paced environments taught me how to understand people, adapt to challenges, and find practical solutions.</p>
 <p>Today, I bring that perspective into UX/UI, product design, and visual communication. I’m interested in how design influences the way people think, feel, and interact with the world around them.</p>
 <p>I enjoy combining creative thinking with problem-solving, exploring different perspectives, and turning complex ideas into simple, intuitive experiences.</p></div></section>
-<section><h2>Skills &amp; Tools</h2><div class="bio-skills"><div><h3>Design</h3><ul><li>UX/UI Design</li><li>Product Design</li><li>Graphic Design</li><li>Branding &amp; Visual Identity</li><li>Editorial Design</li><li>Typography</li><li>Web Design</li></ul></div><div><h3>Tools &amp; Technologies</h3><ul><li>Figma</li><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Adobe InDesign</li><li>HTML &amp; CSS</li><li>JavaScript</li></ul></div><div><h3>Professional Skills</h3><ul><li>Leadership &amp; Team Management</li><li>Creative Problem-Solving</li><li>Communication</li><li>Collaboration</li><li>Critical Thinking</li><li>Adaptability</li></ul></div></div></section>
+<section><h2>Skills &amp; Tools</h2><div class="bio-skills"><div><h3>Design</h3><ul><li>UX/UI Design</li><li>Product Design</li><li>Graphic Design</li><li>Branding &amp; Visual Identity</li><li>Editorial Design</li><li>Typography</li><li>Web Design</li><li>2D Animation</li></ul></div><div><h3>Tools &amp; Technologies</h3><ul><li>Figma</li><li>Procreate</li><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Adobe InDesign</li><li>HTML &amp; CSS</li><li>JavaScript</li></ul></div><div><h3>Professional Skills</h3><ul><li>Leadership &amp; Team Management</li><li>Creative Problem-Solving</li><li>Communication</li><li>Collaboration</li><li>Critical Thinking</li><li>Adaptability</li></ul></div></div></section>
 <section class="bio-row"><h2>Get in Touch</h2><div><p>I’m open to new opportunities, creative collaborations, and conversations about design.</p>
 <div class="bio-links"><a href="mailto:Hibarbenjamin@gmail.com">Hibarbenjamin@gmail.com ↗</a><a href="https://www.linkedin.com/in/bar-benjamin/" target="_blank" rel="noopener">LinkedIn ↗</a></div><a class="back" href="#work">Browse my work ↗</a></div></section></div>`
  else if(i<0)main.innerHTML=portfolio(key)
@@ -140,4 +144,17 @@ function lookupPage(){
  <p>On the wall, I repeated the poster three times. The yellow headline runs across the row, giving someone walking past another chance to catch the message.</p>
  ${art(2,'Three orange campaign posters pasted side by side','04 / Street poster series')}</section>
  <div class="line"><a href="#work">← All work</a><a href="#root">Next · ROOT →</a></div></article>`
+}
+
+function motionPage(key){
+ const paper=key==='paper'
+ const [,title,sub,poster]=work.find(w=>w[0]===key)
+ return `<article class="issue motion"><a href="#work">Back</a>
+ <section><small>${sub}</small><h1>${title}</h1>
+ <p>${paper?'I drew this short animation by hand in Procreate on my iPad for an animation class. A sheet of lined paper crumples into a ball, then unfolds into a plane, a bird and a boat.':'I put together this reel from projects I animated over one semester. It opens with a bouncing ball and a shape study, then moves into walk cycles, paper transformations and character animation.'}</p>
+ <video controls playsinline preload="none" poster="${poster}.webp" aria-label="${title}" src="${key}.mp4" ${paper?'loop':''}></video>
+ ${paper?`<h2>One sheet, three silhouettes</h2>
+ <p>The crumpled ball gave me a way to move between shapes. I kept the blue lines and red margin visible through each fold so you can follow the same sheet from the night sky to the water.</p>
+ <div class="frames">${[['plane','Paper plane against a starry sky'],['bird','Folded bird in flight'],['boat','Paper boat riding blue waves']].map(([file,alt])=>`<figure><img tabindex="0" role="button" aria-label="Enlarge ${alt}" alt="${alt}" src="${file}.webp"><figcaption>${alt}</figcaption></figure>`).join('')}</div>`:`<h2>Inside the reel</h2><p>Watch for the change in pace between the figure walking past neon storefronts and the quieter scene of a young man coming home to his dog.</p><a class="back" href="#paper">Watch Paper Morphing on its own →</a>`}
+ </section><div class="line"><a href="#work">Back</a><a href="#">Next</a></div></article>`
 }
