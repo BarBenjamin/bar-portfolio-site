@@ -14,6 +14,7 @@ const work = [
 ['support','Help Is Available','Social poster',3,'A mental health awareness poster designed to make the 988 support number easy to remember.',
 ['A familiar object','A telephone hangs from its cord in a large field of warm color. I kept the message short and gave the number its own line so it stands apart from the illustration.',3,'Final awareness poster']],
 ['paper','Paper Morphing','Hand-drawn animation · 0:10','bird'],
+['sack','Flour Sack','Character animation · Two studies','sack'],
 ['reel','Animation Demo Reel','Semester collection · 1:06','reel'],
 ['lookup','LOOK UP','Campaign design · Team project','lu0'],
 ['root','ROOT','Visual identity',8,'A wordmark for a fictional nonprofit, built around the idea of growth and connection.',
@@ -27,7 +28,7 @@ const main=document.querySelector('main'), modal=document.querySelector('dialog'
 const groups=[
  ['digital','UX/UI & Web Design',['third','film','cuny','petly'],'<img src="cuny-10.webp" alt=""><img src="cuny-16.webp" alt="">'],
  ['print','Editorial & Typography',['ambient','futura','event'],'<img src="portrait.webp" alt="">'],
- ['animation','Animation',['paper','reel'],''],
+ ['animation','Animation',['paper','sack','reel'],''],
  ['visual','Branding & Visual Communication',['lookup','root','support','usa'],'<img src="3.webp" alt="">']
 ]
 function tiles(keys){
@@ -64,6 +65,7 @@ function render(){
  else if(key==='third')main.innerHTML=placesPage()
  else if(key==='cuny')main.innerHTML=artsPage()
  else if(key==='film')main.innerHTML=filmPage()
+ else if(key==='sack')main.innerHTML=sackPage()
  else if(key==='paper'||key==='reel')main.innerHTML=motionPage(key)
  else if(key==='lookup')main.innerHTML=lookupPage()
  else if(key==='about')main.innerHTML=`<div class="bio">
@@ -157,4 +159,20 @@ function motionPage(key){
  <p>The crumpled ball gave me a way to move between shapes. I kept the blue lines and red margin visible through each fold so you can follow the same sheet from the night sky to the water.</p>
  <div class="frames">${[['plane','Paper plane against a starry sky'],['bird','Folded bird in flight'],['boat','Paper boat riding blue waves']].map(([file,alt])=>`<figure><img tabindex="0" role="button" aria-label="Enlarge ${alt}" alt="${alt}" src="${file}.webp"><figcaption>${alt}</figcaption></figure>`).join('')}</div>`:`<h2>Inside the reel</h2><p>Watch for the change in pace between the figure walking past neon storefronts and the quieter scene of a young man coming home to his dog.</p><a class="back" href="#paper">Watch Paper Morphing on its own →</a>`}
  </section><div class="line"><a href="#work">Back</a><a href="#">Next</a></div></article>`
+}
+
+function sackPage(){
+ return `<article class="issue motion"><a href="#work">Back</a>
+ <section><small>Character animation · Two studies</small><h1>Flour Sack</h1>
+ <p>How do you show hesitation without a face? In these two animations for class, I used the shape of a flour sack and the timing of each jump to show what the character was thinking.</p>
+ <div class="sack-grid">
+ <div><h2>Across the canyon</h2>
+ <video aria-label="Flour sack jumping across a canyon" controls playsinline preload="none" loop poster="sack.webp" src="sack.mp4"></video>
+ <p>The sack leans over the edge, backs up and takes a running jump. I held the pause at the cliff to give the leap a moment of doubt.</p></div>
+ <div><h2>Into the pool</h2>
+ <video aria-label="Flour sack climbing a block and diving into a small pool" controls playsinline preload="none" loop poster="heavy.webp" src="heavy.mp4"></video>
+ <p>I used the block to show the effort of climbing. The sack flattens against the top, gathers itself at the edge and tumbles into the tiny pool below.</p></div></div></section>
+ <section><h2>Class references</h2><p>My instructor provided these two reference sheets. I used them to study how a sack can shift its weight, stretch and fold while keeping its volume.</p>
+ <div class="sack-grid">${[['distortions','Squash, stretch and twists'],['poses','Emotion through posture']].map(([file,label])=>`<figure><img src="${file}.jpg" tabindex="0" role="button" aria-label="Enlarge reference sheet for ${label}" alt="${label}"><figcaption>${label} · Reference supplied by instructor</figcaption></figure>`).join('')}</div></section>
+ <div class="line"><a href="#work">Back</a><a href="#">Next</a></div></article>`
 }
