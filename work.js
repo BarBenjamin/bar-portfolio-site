@@ -100,11 +100,25 @@ function lookupPage(){
  <section><small>NYC pedestrian awareness campaign · Team project</small>
  <h1>LOOK UP</h1>
  <p>How do you catch the attention of someone looking at a phone? Our team created LOOK UP to encourage New Yorkers to notice the people sharing their sidewalk.</p>
- <p><strong>My role</strong> &nbsp; Project manager and social media designer. I designed the four logo concepts and all four mockups shown here. The campaign logo in my mockups was designed by a teammate.</p>
+ <p><strong>My role</strong> &nbsp; Project manager and social media designer. I wrote campaign copy and designed the four logo concepts and all four mockups shown here. The campaign logo in my mockups was designed by a teammate.</p>
  ${art(0,'Billboard with three pedestrians wearing traffic cones over their heads','01 / Billboard study · “Don’t get caught up”')}</section>
- <section><h2>Sharing the sidewalk</h2>
- <p>In our pedestrian survey, 67.9% of respondents said they often or very often had to slow down, stop or change direction because someone was distracted by a phone.</p>
- <p>That interruption is the idea behind my billboard. I put traffic cones where faces should be. Against the black-and-white crowd, three people become obstacles you can spot from across the street.</p></section>
+ <section><h2>Research &amp; key findings</h2>
+ <p>Our team, Visionary Studio, kept noticing how one person slowing down could change the pace of an entire sidewalk. We asked 28 people about walking in New York City. This small, exploratory survey reflects their experiences and cannot represent all New Yorkers.</p>
+ <ul class="lu-findings">
+ <li><strong>67.9%</strong><span>19 of 28</span>Often or very often had to slow down, stop or change direction because someone seemed distracted by a phone.</li>
+ <li><strong>82.1%</strong><span>23 of 28</span>Selected busy sidewalks as a place where distracted walking caused the most problems.</li>
+ <li><strong>46.4%</strong><span>13 of 28</span>Chose slow walking as the most frustrating behavior, ahead of sudden stops.</li>
+ </ul>
+ <small>NYC Pedestrian Experience Survey · Questions 10, 13 and 11 · Respondents could select multiple locations.</small>
+ <p>The part that stood out to me was the person behind the phone user. They have to change course. On my billboard, I turned three pedestrians into traffic cones so the viewer could see the obstacle from a distance.</p></section>
+ <section><h2>Finding a New York voice</h2>
+ <p>I tried a few ways to get someone’s attention in the time it takes to pass a poster. These are three of my lines from our team brainstorm.</p>
+ <dl class="lu-copy">
+ <div><dt>Headline</dt><dd>“Your Phone Can Wait. NYC Can’t.”</dd></div>
+ <div><dt>Tagline</dt><dd>“Same City, Shared Space.”</dd></div>
+ <div><dt>Slogan</dt><dd>“Walk, Don’t Block.”</dd></div>
+ </dl>
+ <p>In the slogan, I cut the message down to three words. For the mockups, I worked with Eliane J.’s lines, including “Don’t be a roadblock on the sidewalk.” The billboard shows a literal obstacle, while the phone screen puts the word “roadblock” across the pedestrian.</p></section>
  <section><h2>Two ways to read a gesture</h2>
  <p>My first question was whether a single line could suggest looking up. I paired an L with a face tilted toward the sky. In a second direction, I flipped the gesture. A pedestrian looking down at a phone takes the place of the K.</p>
  <div class="lu-pair lu-type">${art(4,'An L beside a face looking upward','Profile symbol')}${art(5,'A walking phone user forms the K in LOOK UP','Walking K · Wordmark')}</div>

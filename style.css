@@ -317,3 +317,13 @@ header{height:64px;gap:18px;padding:0;justify-content:start}header nav{gap:18px}
 .lookup-case .lu-social figure img{aspect-ratio:1.333;object-fit:cover}
 .lookup-case .lu-social figure+figure img{aspect-ratio:.914}
 @media(max-width:680px){.lookup-case .lu-pair{grid-template-columns:1fr}.lookup-case .lu-type figure:first-child img{height:220px}}
+
+.lookup-case .lu-findings{list-style:none;padding:0;margin:32px 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.lu-findings li{border-top:1px solid;padding-top:18px;font-size:17px;line-height:1.45}
+.lu-findings strong{display:block;font-size:clamp(44px,5.3vw,76px);letter-spacing:-.075em;line-height:1.08}
+.lu-findings span,.lu-copy dt{font:600 13px/1.4 monospace;letter-spacing:.04em;text-transform:uppercase;color:#ae0053}
+.lu-findings span{display:block;margin:8px 0 14px}
+.lu-copy{margin:32px 0;border-bottom:1px solid #ccc}
+.lu-copy div{display:grid;grid-template-columns:20% 1fr;align-items:center;border-top:1px solid #ccc;padding:19px 0}
+.lu-copy dd{font-size:clamp(23px,3vw,42px);letter-spacing:-.05em;margin:0}
+@media(max-width:720px){.lookup-case .lu-findings{grid-template-columns:1fr;gap:20px}.lu-findings span{margin:6px 0}.lu-copy div{grid-template-columns:1fr;gap:6px}}
