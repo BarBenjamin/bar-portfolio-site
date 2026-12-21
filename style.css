@@ -327,3 +327,9 @@ header{height:64px;gap:18px;padding:0;justify-content:start}header nav{gap:18px}
 .lu-copy div{display:grid;grid-template-columns:20% 1fr;align-items:center;border-top:1px solid #ccc;padding:19px 0}
 .lu-copy dd{font-size:clamp(23px,3vw,42px);letter-spacing:-.05em;margin:0}
 @media(max-width:720px){.lookup-case .lu-findings{grid-template-columns:1fr;gap:20px}.lu-findings span{margin:6px 0}.lu-copy div{grid-template-columns:1fr;gap:6px}}
+
+.lookup-case .lu-cones{grid-template-columns:1fr 1.87fr}
+.lookup-case .lu-process{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lookup-case :is(.lu-process,.lu-cones) figure{margin:0;min-width:0}
+.lookup-case :is(.lu-process,.lu-cones) img{aspect-ratio:auto;height:auto;max-height:none}
+@media(max-width:680px){.lookup-case .lu-cones,.lookup-case .lu-process{grid-template-columns:1fr}}

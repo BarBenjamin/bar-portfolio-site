@@ -100,7 +100,7 @@ function lookupPage(){
  <section><small>NYC pedestrian awareness campaign · Team project</small>
  <h1>LOOK UP</h1>
  <p>How do you catch the attention of someone looking at a phone? Our team created LOOK UP to encourage New Yorkers to notice the people sharing their sidewalk.</p>
- <p><strong>My role</strong> &nbsp; Project manager and social media designer. I wrote campaign copy and designed the four logo concepts and all four mockups shown here. The campaign logo in my mockups was designed by a teammate.</p>
+ <p><strong>My role</strong> &nbsp; Project manager and social media designer. I developed the traffic cone concept, created the poster imagery, wrote campaign copy and designed the four logo concepts and all four mockups shown here. The campaign logo in my mockups was designed by a teammate.</p>
  ${art(0,'Billboard with three pedestrians wearing traffic cones over their heads','01 / Billboard study · “Don’t get caught up”')}</section>
  <section><h2>Research &amp; key findings</h2>
  <p>Our team, Visionary Studio, kept noticing how one person slowing down could change the pace of an entire sidewalk. We asked 28 people about walking in New York City. This small, exploratory survey reflects their experiences and cannot represent all New Yorkers.</p>
@@ -110,7 +110,12 @@ function lookupPage(){
  <li><strong>46.4%</strong><span>13 of 28</span>Chose slow walking as the most frustrating behavior, ahead of sudden stops.</li>
  </ul>
  <small>NYC Pedestrian Experience Survey · Questions 10, 13 and 11 · Respondents could select multiple locations.</small>
- <p>The part that stood out to me was the person behind the phone user. They have to change course. On my billboard, I turned three pedestrians into traffic cones so the viewer could see the obstacle from a distance.</p></section>
+ </section>
+ <section><h2>Why a traffic cone?</h2>
+ <p>When I see an orange cone in the road, I know I have to move around it. On a crowded sidewalk, I make the same adjustment when someone stops to check their phone.</p>
+ <p>For my posters, I put the cone over the pedestrian’s head. It blocks their view and tells everyone behind them to change course. The person absorbed in the screen becomes the obstacle.</p>
+ <div class="lu-pair lu-cones">${art(10,'Three pedestrians holding phones with orange traffic cones covering their heads','Street scene · The cone as a warning')}${art(8,'Three figures in pink and orange against a black-and-white crowd','Billboard artwork · Selective color')}</div>
+ <p>I kept the crowd in black and white and picked out the three walkers in hot pink and orange. Even from across the street, I wanted people to spot who was blocking the way.</p></section>
  <section><h2>Finding a New York voice</h2>
  <p>I tried a few ways to get someone’s attention in the time it takes to pass a poster. These are three of my lines from our team brainstorm.</p>
  <dl class="lu-copy">
@@ -126,6 +131,9 @@ function lookupPage(){
  <div class="lu-pair">${art(6,'Outlined bubble lettering around the walking figure','Graffiti wordmark')}${art(7,'Pink outlined lettering with sneakers and an arrow','Sticker concept')}</div>
  <h2>Choosing the campaign logo</h2>
  <p>After discussing the different directions, we chose graffiti lettering because it felt at home on New York City streets. The bold outlines and playful letterforms echoed the street art we saw around us. We selected a teammate’s design as the campaign logo, and I used it across my billboard, bus shelter, social story and street posters.</p></section>
+ <section><h2>From one pedestrian to a poster</h2>
+ <p>For the vertical poster, I focused on one person with a coffee in one hand and a phone in the other. I shifted the image to orange and magenta, then flipped it horizontally. I split “Don’t be a” around the cone and set “ROADBLOCK” across the walker’s body.</p>
+ <div class="lu-pair lu-process">${art(9,'A walker in a tan coat carrying coffee and a phone beneath a traffic cone','01 / Original composition')}${art(12,'The same pedestrian in orange and magenta','02 / Color treatment')}${art(11,'Finished poster reading Don’t be a roadblock on the sidewalk','03 / Final poster')}</div></section>
  <section><h2>From the bus stop to the phone</h2>
  <p>For “Don’t be a roadblock on the sidewalk,” I stacked the words over a single pedestrian. The bus shelter and social story share a tall frame, but the phone puts the reminder on the very screen competing for attention.</p>
  <div class="lu-pair lu-social">${art(1,'Campaign poster at a New York bus shelter','02 / Bus shelter')}${art(3,'Vertical campaign story displayed on a phone','03 / Social story')}</div>
