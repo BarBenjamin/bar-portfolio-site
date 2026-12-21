@@ -13,6 +13,7 @@ const work = [
 ['Browsing pets','Below the banner, the layout shifts from a single image to a row of pet profiles. The following sections give visitors more context before they start the adoption process.',0,'Full landing page']],
 ['support','Help Is Available','Social poster',3,'A mental health awareness poster designed to make the 988 support number easy to remember.',
 ['A familiar object','A telephone hangs from its cord in a large field of warm color. I kept the message short and gave the number its own line so it stands apart from the illustration.',3,'Final awareness poster']],
+['lookup','LOOK UP','Campaign design · Team project','lu0'],
 ['root','ROOT','Visual identity',8,'A wordmark for a fictional nonprofit, built around the idea of growth and connection.',
 ['Connecting the letters','I linked the two round letters into a continuous loop. Small leaves grow directly from the strokes, letting the lettering carry the botanical motif.',8,'Final wordmark']],
 ['event','Design Culture Now','Digital typography',4,'An online event announcement for a contemporary design series. The challenge was to make a dense schedule easy to scan.',
@@ -24,7 +25,7 @@ const main=document.querySelector('main'), modal=document.querySelector('dialog'
 const groups=[
  ['digital','UX/UI & Web Design',['third','film','cuny','petly'],'<img src="cuny-10.webp" alt=""><img src="cuny-16.webp" alt="">'],
  ['print','Editorial & Typography',['ambient','futura','event'],'<img src="portrait.webp" alt="">'],
- ['visual','Branding & Visual Communication',['root','support','usa'],'<img src="3.webp" alt="">']
+ ['visual','Branding & Visual Communication',['lookup','root','support','usa'],'<img src="3.webp" alt="">']
 ]
 function tiles(keys){
  return keys.map(k=>work.find(w=>w[0]===k)).map(([id,name,type,img])=>`<a href="#${id}"><div class="stage ${id}">${id==="third"?phones():id==="film"?'<img src="cinema/images/lighting.webp" alt=""><div class="movie-title" aria-hidden="true">MORE THAN<br>MEETS THE EYE<span>SEE MOVIES DIFFERENTLY</span></div>': '<img src="'+img+'.webp" alt="">'}</div><div class="caption">${name}<span>↗</span></div><small>${type}</small></a>`).join('')
@@ -60,6 +61,7 @@ function render(){
  else if(key==='third')main.innerHTML=placesPage()
  else if(key==='cuny')main.innerHTML=artsPage()
  else if(key==='film')main.innerHTML=filmPage()
+ else if(key==='lookup')main.innerHTML=lookupPage()
  else if(key==='about')main.innerHTML=`<div class="bio">
 <section class="bio-row"><h1>About Me</h1><div><h2>Hi, I’m Bar Benjamin.</h2>
 <p class="bio-lead">A multidisciplinary designer and problem solver based in New York City.</p>
@@ -91,3 +93,28 @@ main.onkeydown=e=>{if(e.target.matches('figure img')&&['Enter',' '].includes(e.k
 modal.onclick=()=>modal.close()
 window.onhashchange=render
 render()
+
+function lookupPage(){
+ const art=(i,alt,label)=>`<figure><img src="lu${i}.webp" alt="${alt}" tabindex="0" role="button" aria-label="Enlarge ${alt}"><figcaption>${label}</figcaption></figure>`
+ return `<article class="issue lookup-case"><a href="#work">← All work</a>
+ <section><small>NYC pedestrian awareness campaign · Team project</small>
+ <h1>LOOK UP</h1>
+ <p>How do you catch the attention of someone looking at a phone? Our team created LOOK UP to encourage New Yorkers to notice the people sharing their sidewalk.</p>
+ <p><strong>My role</strong> &nbsp; Project manager and social media designer. I explored logo concepts and created the four campaign mockups shown here.</p>
+ ${art(0,'Billboard with three pedestrians wearing traffic cones over their heads','01 / Billboard study · “Don’t get caught up”')}</section>
+ <section><h2>Sharing the sidewalk</h2>
+ <p>In our pedestrian survey, 67.9% of respondents said they often or very often had to slow down, stop or change direction because someone was distracted by a phone.</p>
+ <p>That interruption is the idea behind my billboard. I put traffic cones where faces should be. Against the black-and-white crowd, three people become obstacles you can spot from across the street.</p></section>
+ <section><h2>Two ways to read a gesture</h2>
+ <p>My first question was whether a single line could suggest looking up. I paired an L with a face tilted toward the sky. In a second direction, I flipped the gesture. A pedestrian looking down at a phone takes the place of the K.</p>
+ <div class="lu-pair lu-type">${art(4,'An L beside a face looking upward','Profile symbol')}${art(5,'A walking phone user forms the K in LOOK UP','Walking K · Wordmark')}</div>
+ <p>I kept the stride and changed the lettering. A heavy outline brings the figure into the graffiti version. In the sticker, sneakers and an upward arrow carry the movement even after the phone disappears.</p>
+ <div class="lu-pair">${art(6,'Outlined bubble lettering around the walking figure','Graffiti wordmark')}${art(7,'Pink outlined lettering with sneakers and an arrow','Sticker concept')}</div>
+ <small>Logo explorations by Bar Benjamin · The mockups use the team’s campaign identity.</small></section>
+ <section><h2>From the bus stop to the phone</h2>
+ <p>For “Don’t be a roadblock on the sidewalk,” I stacked the words over a single pedestrian. The bus shelter and social story share a tall frame, but the phone puts the reminder on the very screen competing for attention.</p>
+ <div class="lu-pair lu-social">${art(1,'Campaign poster at a New York bus shelter','02 / Bus shelter')}${art(3,'Vertical campaign story displayed on a phone','03 / Social story')}</div>
+ <p>On the wall, I repeated the poster three times. The yellow headline runs across the row, giving someone walking past another chance to catch the message.</p>
+ ${art(2,'Three orange campaign posters pasted side by side','04 / Street poster series')}</section>
+ <div class="line"><a href="#work">← All work</a><a href="#root">Next · ROOT →</a></div></article>`
+}
