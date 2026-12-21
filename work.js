@@ -100,7 +100,7 @@ function lookupPage(){
  <section><small>NYC pedestrian awareness campaign · Team project</small>
  <h1>LOOK UP</h1>
  <p>How do you catch the attention of someone looking at a phone? Our team created LOOK UP to encourage New Yorkers to notice the people sharing their sidewalk.</p>
- <p><strong>My role</strong> &nbsp; Project manager and social media designer. I explored logo concepts and created the four campaign mockups shown here.</p>
+ <p><strong>My role</strong> &nbsp; Project manager and social media designer. I designed the four logo concepts and all four mockups shown here. The campaign logo in my mockups was designed by a teammate.</p>
  ${art(0,'Billboard with three pedestrians wearing traffic cones over their heads','01 / Billboard study · “Don’t get caught up”')}</section>
  <section><h2>Sharing the sidewalk</h2>
  <p>In our pedestrian survey, 67.9% of respondents said they often or very often had to slow down, stop or change direction because someone was distracted by a phone.</p>
@@ -110,7 +110,8 @@ function lookupPage(){
  <div class="lu-pair lu-type">${art(4,'An L beside a face looking upward','Profile symbol')}${art(5,'A walking phone user forms the K in LOOK UP','Walking K · Wordmark')}</div>
  <p>I kept the stride and changed the lettering. A heavy outline brings the figure into the graffiti version. In the sticker, sneakers and an upward arrow carry the movement even after the phone disappears.</p>
  <div class="lu-pair">${art(6,'Outlined bubble lettering around the walking figure','Graffiti wordmark')}${art(7,'Pink outlined lettering with sneakers and an arrow','Sticker concept')}</div>
- <small>Logo explorations by Bar Benjamin · The mockups use the team’s campaign identity.</small></section>
+ <h2>Choosing the campaign logo</h2>
+ <p>After discussing the different directions, we chose graffiti lettering because it felt at home on New York City streets. The bold outlines and playful letterforms echoed the street art we saw around us. We selected a teammate’s design as the campaign logo, and I used it across my billboard, bus shelter, social story and street posters.</p></section>
  <section><h2>From the bus stop to the phone</h2>
  <p>For “Don’t be a roadblock on the sidewalk,” I stacked the words over a single pedestrian. The bus shelter and social story share a tall frame, but the phone puts the reminder on the very screen competing for attention.</p>
  <div class="lu-pair lu-social">${art(1,'Campaign poster at a New York bus shelter','02 / Bus shelter')}${art(3,'Vertical campaign story displayed on a phone','03 / Social story')}</div>
